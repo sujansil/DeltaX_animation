@@ -1,41 +1,9 @@
-# DeltaX — From a single point
+# DeltaX: from a single point
 
-The current scroll-driven DeltaX animation, including the chaos effects,
-the thin DeltaX title font, and equations for each effect.
+A scroll-driven animation I made for DeltaX. It starts with one point, moves through nine chaos and particle scenes, and forms the DeltaX title. The equation card changes with the scene.
 
-## Open it
+Open `index.html` in a browser and scroll slowly. There is no build step, server, package manager or external API. `experience.js` contains the Canvas 2D renderer and the scene data; `index.html` contains the page and scroll layout.
 
-1. Extract this ZIP.
-2. Open the DeltaX folder.
-3. Double-click index.html to open it in your browser.
-4. Wait briefly on the black screen, then scroll down slowly.
+I precompute the longer trajectories, then project a bounded number of particles while the page moves. That keeps the animation simpler than running the numerical models on every frame. Mobile screens use fewer particles, and reduced-motion settings stop the continuous movement. Some scenes are visual interpretations of the equations rather than exact scientific plots.
 
-No installation, npm, React, backend, API keys, or internet connection is needed.
-The equations and animations are generated locally by the code.
-
-## Optional local server
-
-If you prefer localhost, install Python 3, then:
-
-- Linux/macOS: run `bash start.sh` from this folder.
-- Windows: double-click start.bat.
-
-Open http://localhost:8000 in your browser. Press Ctrl+C in the terminal to stop.
-The server accepts connections only from your own computer.
-
-## Files
-
-- index.html: page structure, styling, and scroll navigation.
-- experience.js: animations, mathematical models, equations, and title reveal.
-- start.sh / start.bat: optional Python local-server launchers.
-
-## Editing
-
-Edit either source file in any text editor, save it, and refresh the browser.
-Search experience.js for `equationCards` to change the displayed equations.
-The `bounds` array sets the scroll ranges for the nine effects.
-The #journey rule in index.html sets the total scroll length.
-
-The sequence uses Canvas 2D and plain JavaScript. It includes mobile particle
-limits and respects reduced-motion preferences. Some middle effects are
-stylised visual models, identified in their equation captions.
+To change the displayed equations, edit `equationCards` in `experience.js`. `bounds` controls where each scene starts and ends along the scroll.
